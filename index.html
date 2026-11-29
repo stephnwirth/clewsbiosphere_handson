@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening the hands-on session in webR</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.5}</style>
+</head>
+<body>
+<p id="msg">Opening the hands-on session in webR&hellip;</p>
+<script>
+// Short launcher for slides: loads the current script files from this site and
+// forwards to webR with them open in the editor. The full share link is too long
+// for PowerPoint (max ~2,083 characters), but browsers accept it without problems.
+// Share format (JSON, uncompressed, base64; flags "ju"):
+// https://github.com/r-wasm/webr/blob/main/src/repl/components/Share.tsx
+const FILES = ["hands_on_session.R", "plot_map.R"];
+const WEBR = "https://webr.r-wasm.org/latest/";
+
+(async () => {
+  try {
+    const items = await Promise.all(FILES.map(async (name) => {
+      const res = await fetch(name, { cache: "no-store" });
+      if (!res.ok) throw new Error(name + ": HTTP " + res.status);
+      return { name: name, path: "/home/web_user/" + name, text: await res.text() };
+    }));
+    const bytes = new TextEncoder().encode(JSON.stringify(items));
+    let bin = "";
+    for (const b of bytes) bin += String.fromCharCode(b);
+    location.replace(WEBR + "#code=" + encodeURIComponent(btoa(bin)) + "&ju");
+  } catch (err) {
+    document.getElementById("msg").innerHTML =
+      "Could not load the script (" + err.message + "). Open <a href='" + WEBR + "'>webR</a> " +
+      "and paste the script from <a href='hands_on_session.R'>hands_on_session.R</a>.";
+  }
+})();
+</script>
+</body>
+</html>

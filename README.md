@@ -16,10 +16,19 @@ selection), so every command in the script is kept on a single line. The first r
 | File | Purpose |
 |---|---|
 | `hands_on_session.R` | The session script, adapted for the browser (see below) |
+| `index.html` | Short launcher for slides (see "Link for slides") |
 | `plot_map.R` | Small base-R map helper, opened as a second tab and loaded with `source()` |
 | `data/lpjml_lecture.zip` | LPJmL output (SSP5-8.5, MPI-ESM1-2-HR): `grid`, `terr_area`, and `fpc` cut to 2015–2025 and 2085–2095 |
 | `tools/make_link.py` | Writes the data URL into the script and prints the share link |
 | `tools/crop_data.R` | How the data was cut from the full `lpjml_output.zip` (`fpc` 2015–2100, 278 MB) |
+
+## Link for slides
+
+Use **https://stephnwirth.github.io/clewsbiosphere_handson/** (served by GitHub Pages from
+`index.html`). It loads the current `hands_on_session.R` and `plot_map.R` from this repo and
+forwards to webR with both files open in the editor, so it never needs updating when the
+script changes (allow a few minutes after a push for GitHub Pages to refresh). The direct
+webR share link below is longer than PowerPoint accepts (~2,083 characters).
 
 ## Making / updating the link
 
